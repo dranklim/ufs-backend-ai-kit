@@ -27,7 +27,8 @@ ufs-backend-ai-kit/
 │   ├── 01-deployment-guide.md                 # 完整步骤：从 0 到 1 在内网部署
 │   ├── 02-pitfalls-and-troubleshooting.md     # 常见问题处理 + 架构漏洞与防范
 │   ├── 03-skill-limitations.md                # 每个 Skill 自身缺陷与规避策略
-│   └── 04-intranet-tuning-playbook.md         # 内网用 AI 微调 Skill 的 4 步法 + Meta-Prompt
+│   ├── 04-intranet-tuning-playbook.md         # 内网用 AI 微调 Skill 的 4 步法 + Meta-Prompt
+│   └── 05-existing-sqlite-wiki-integration.md # 接入已有 SQLite 版 LLM Wiki 与外部 index 的方法
 ├── skills/                                    # 全部设为手动触发，不污染日常上下文
 │   ├── reframe/                               # 写前定性：鉴别诊断 + 专业术语 + 底层边界
 │   ├── sharpen/                               # 写前做深：一手依据 + Host 实验/板级打点 + 验收
@@ -48,6 +49,9 @@ ufs-backend-ai-kit/
 ---
 
 ## 三、明天带进内网怎么快速开始？（2 小时冷启动）
+
+> [!TIP]
+> 如果你内网**已经有 SQLite 版 LLM Wiki 和外部 `index` 指导层**，不要另建第二套空库，直接先看 [`docs/05-existing-sqlite-wiki-integration.md`](docs/05-existing-sqlite-wiki-integration.md)（15~30 分钟即可接通）。
 
 1. **复制知识库模板**：把 `kb-template/` 复制到你的固件代码仓库，改名为 `docs/agent-kb/`（或建独立内部文档仓）。
 2. **安装 Skills**：

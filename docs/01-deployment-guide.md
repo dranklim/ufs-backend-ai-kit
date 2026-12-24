@@ -2,6 +2,9 @@
 
 本指南面向完全离线/内网的 UFS 后端裸机 C 固件研发环境，分为 4 个阶段，强调 **“最小可用 → 边用边长”**，避免一上来陷入庞大文档工程。
 
+> [!TIP]
+> 若你们内网**已经**把 LLM Wiki 固化在 SQLite 中并配有外部 `index` 指导层，请跳过“从零建库”步骤，直接按 [`05-existing-sqlite-wiki-integration.md`](05-existing-sqlite-wiki-integration.md) 接入。
+
 ---
 
 ## Phase 0：准备与导入（约 30 分钟）
