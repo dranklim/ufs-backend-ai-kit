@@ -1,0 +1,14 @@
+# Ignore local OS / editor / python cache files
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+
+# Safety guard: never accidentally commit confidential raw specs to public repo
+kb-template/raw/*.pdf
+kb-template/raw/*.xlsx
+kb-template/raw/*.xls
+kb-template/raw/*.docx
+kb-template/raw/*.csv
+kb-template/raw/*.json
