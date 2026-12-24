@@ -2,13 +2,13 @@
 
 面向 **UFS 存储控制器 NAND 后端（Backend / NFC）裸机 C 固件工程师** 的离线/内网 AI 辅助工程套件。
 
-仓库已按 **「共用底座 / A 线正式固件 / B 线 FPGA 模块验证」** 彻底拆目录，明天带进内网时**按工程分开挂载，绝不混用**：
+仓库已按 **「A 线正式固件 / 共用底座 / B 线独立可分享的 FPGA 模块验证」** 拆目录：
 
 ```text
 ufs-backend-ai-kit/
-├── shared/                # 【共用底座】两线只维护 1 份（SQLite Wiki 接入、模板、distill-spec、脚本）
-├── track-a-firmware/      # 【A 线】正式固件后端开发（裸机 C 状态机）
-└── track-b-fpga-test/     # 【B 线】FPGA 片上模块验证（HAL 二次封装层，无 Mock）
+├── shared/                # 【A 线底座】SQLite Wiki 接入、KB 模板、distill-spec、脚本
+├── track-a-firmware/      # 【A 线】正式固件后端开发（裸机 C 状态机，搭配 shared/ 使用）
+└── track-b-fpga-test/     # 【B 线 · 完全独立】FPGA 片上模块验证（零外部依赖，可单独打包分享）
 ```
 
 ---
@@ -18,7 +18,7 @@ ufs-backend-ai-kit/
 | 你明天在弄哪个工程？ | 只需要拿哪些目录 | 先读哪个入口 |
 | :--- | :--- | :--- |
 | **正式固件后端工程（A 线）** | `shared/` + `track-a-firmware/` | [`track-a-firmware/README.md`](track-a-firmware/README.md) |
-| **FPGA 模块验证工程（B 线）** | `shared/` + `track-b-fpga-test/` | [`track-b-fpga-test/README.md`](track-b-fpga-test/README.md) |
+| **FPGA 模块验证工程（B 线）** | **只需 `track-b-fpga-test/`**（完全独立，可直接分享） | [`track-b-fpga-test/README.md`](track-b-fpga-test/README.md) |
 | **接已有 SQLite 版 LLM Wiki** | `shared/docs/01-existing-sqlite-wiki-integration.md` | [`shared/docs/01-existing-sqlite-wiki-integration.md`](shared/docs/01-existing-sqlite-wiki-integration.md) |
 
 > 建议节奏：**不要同一天两条线同时大改**。先跑通你这周最急的那一条线，顺手后再开另一条。

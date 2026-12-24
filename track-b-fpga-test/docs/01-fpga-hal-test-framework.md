@@ -66,9 +66,9 @@
 
 1. **跑一次 `/distill-test-api`**：指向你们模块测试的 HAL 封装层目录，生成 `test-api-spec.md`。
 2. **人工花 3~5 分钟核验**：重点看异步发起/完成配对、超时单位（`ms` vs `us`）、错误码、对齐要求以及它标出的 `[DOC-MISMATCH]` 和 `[RISK]`。
-3. **挂进你现有的外部 `index` / SQLite Wiki**：并挑出 1~3 个最标准的现有用例作为“黄金样板”（单模块、Errata、多 Die 并发各 1 个）。
+3. **挂进你们验证工程的目录或外部 `index`**：并挑出 1~3 个最标准的现有用例作为“黄金样板”（单模块、Errata、多 Die 并发各 1 个）；需要查寄存器位域时，直接调用本目录自带的 [`../scripts/query_reg.py`](../scripts/query_reg.py)。
 4. **开始让 AI 按规范生成 1 条新用例 + 1 张参数矩阵**：要求“只调用《测试接口规范》里的封装接口，按黄金样板和 `[TC_*]` 日志格式写”。
-5. **用 `parse_tc_log.py` 跑回归日志**：遇到 `FAIL/TIMEOUT`，直接把脚本吐出的 `[TC_FAIL] + [TC_DUMP]` 失败包丢给 AI 配合 `test-api-spec.md` 与 `hw-controller-and-errata` 定位根因。
+5. **用 `parse_tc_log.py` 跑回归日志**：遇到 `FAIL/TIMEOUT`，直接把脚本吐出的 `[TC_FAIL] + [TC_DUMP]` 失败包丢给 AI，配合 `test-api-spec.md` 与对应 Errata/手册定位根因。
 
 ---
 
