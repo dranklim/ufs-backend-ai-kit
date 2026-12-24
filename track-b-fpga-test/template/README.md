@@ -6,4 +6,4 @@
 - `tc_golden_example.c`：展示 AI 应该遵守的标准写法——**只调封装层接口**、非阻塞 `step()`、无 `while(!done);`、带硬超时、失败打 `[TC_FAIL]/[TC_DUMP]`、无论成败必跑 `teardown()`。
 - `parse_tc_log.py`：零依赖 Python 3 脚本，解析 `[TC_START]` / `[TC_FAIL]` / `[TC_DUMP]` / `[TC_RESULT]` 日志，输出汇总表并导出失败包供 AI 做根因分析。
 
-> 说明：这只是**契约与风格参考模板**，不是要求你们推翻现有框架。请结合 [`../docs/06-fpga-hal-test-framework.md`](../docs/06-fpga-hal-test-framework.md) 对照微调现有框架即可。
+> 说明：这只是**契约与风格参考模板**，不是要求你们推翻现有框架。请结合 [`../docs/01-fpga-hal-test-framework.md`](../docs/01-fpga-hal-test-framework.md) 对照微调现有框架即可。

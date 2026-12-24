@@ -6,9 +6,9 @@ __pycache__/
 .idea/
 
 # Safety guard: never accidentally commit confidential raw specs to public repo
-kb-template/raw/*.pdf
-kb-template/raw/*.xlsx
-kb-template/raw/*.xls
-kb-template/raw/*.docx
-kb-template/raw/*.csv
-kb-template/raw/*.json
+shared/kb-template/raw/*.pdf
+shared/kb-template/raw/*.xlsx
+shared/kb-template/raw/*.xls
+shared/kb-template/raw/*.docx
+shared/kb-template/raw/*.csv
+shared/kb-template/raw/*.json

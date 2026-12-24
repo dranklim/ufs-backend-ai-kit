@@ -34,7 +34,7 @@
 
 ### 改造 1：用例自注册 + 单文件隔离
 - **一用例一文件**（`tc_<module>_<case>.c`），AI 新增用例时绝不修改公共分发代码。
-- 统一生命周期契约（参考 [`../fpga-test-template/tc_contract.h`](../fpga-test-template/tc_contract.h)）：
+- 统一生命周期契约（参考 [`../template/tc_contract.h`](../template/tc_contract.h)）：
   `setup()` → `step()`（非阻塞推进，返回 `RUNNING / PASS / FAIL / TIMEOUT`）→ `teardown()`（无论成败必跑：清 FIFO/DMA/恢复默认态）。
 - 注册方式优先用 GCC 链接器段（`__attribute__((section(".tc_registry")))`）或独立清单 `tc_registry.inc`。
 
@@ -55,7 +55,7 @@
 [TC_RESULT] id=<name> status=<PASS|FAIL|TIMEOUT> time_us=<T>
 ```
 
-配套零依赖解析脚本：[`../fpga-test-template/parse_tc_log.py`](../fpga-test-template/parse_tc_log.py)。
+配套零依赖解析脚本：[`../template/parse_tc_log.py`](../template/parse_tc_log.py)。
 
 ### 改造 4：用“参数矩阵表”替代复制粘贴的用例代码
 对于 SLC/TLC 模式切换、跨 Plane/跨 Die 组合、边界对齐、Errata 触发条件，让 AI 生成一张 `const tc_cfg_t g_matrix[]` 配置表，共用一个经审核的执行函数——省 FPGA 片上 ROM/RAM，也极方便人工 Review 覆盖度。
