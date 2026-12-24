@@ -28,13 +28,19 @@ ufs-backend-ai-kit/
 │   ├── 02-pitfalls-and-troubleshooting.md     # 常见问题处理 + 架构漏洞与防范
 │   ├── 03-skill-limitations.md                # 每个 Skill 自身缺陷与规避策略
 │   ├── 04-intranet-tuning-playbook.md         # 内网用 AI 微调 Skill 的 4 步法 + Meta-Prompt
-│   └── 05-existing-sqlite-wiki-integration.md # 接入已有 SQLite 版 LLM Wiki 与外部 index 的方法
+│   ├── 05-existing-sqlite-wiki-integration.md # 接入已有 SQLite 版 LLM Wiki 与外部 index 的方法
+│   └── 06-fpga-hal-test-framework.md          # FPGA 真硬件 HAL 二次封装测试框架 AI 友好化指南
 ├── skills/                                    # 全部设为手动触发，不污染日常上下文
 │   ├── reframe/                               # 写前定性：鉴别诊断 + 专业术语 + 底层边界
-│   ├── sharpen/                               # 写前做深：一手依据 + Host 实验/板级打点 + 验收
+│   ├── sharpen/                               # 写前做深：一手依据 + 实验/板级打点 + 验收
 │   ├── distill-spec/                          # 离线建库：把 NAND Spec/TRM 蒸馏成防错卡片
+│   ├── distill-test-api/                      # 接口规范：扫描 HAL 测试封装层生成 AI 可用 API 规范
 │   ├── fsm-audit/                             # 写后审计：裸机状态机二维矩阵完备性检查
 │   └── fw-review/                             # 合入审查：硬约束、竞态、Cache/Errata 反向挑刺
+├── fpga-test-template/                        # FPGA 片上真硬件验证参考模板（无 Mock）
+│   ├── tc_contract.h                          # 自注册用例契约与 [TC_*] 日志协议宏
+│   ├── tc_golden_example.c                    # 只调封装层的异步用例 + 参数矩阵黄金样板
+│   └── parse_tc_log.py                        # 零依赖 Python 串口日志解析与失败包提取器
 ├── kb-template/                               # 复制到你们固件仓库的 docs/agent-kb/ 使用
 │   ├── INDEX.md                               # 知识库路由总索引（<40 行）
 │   ├── raw/                                   # 只读原始层（PDF/TRM/寄存器 CSV）
