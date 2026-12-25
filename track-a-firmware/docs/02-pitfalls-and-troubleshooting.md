@@ -10,12 +10,12 @@
 | :--- | :--- | :--- |
 | **1. AI 依然给出“多线程/信号量/`malloc`”等上层软件方案** | 没有先加载 L0 宪法文件，或 L0 写得太长被稀释 | 把 `wiki/00-platform-invariants.md` 压到 1 页以内，在提问时显式 `@00-platform-invariants.md`，并在内网助手里将其置顶 |
 | **2. `/distill-spec` 一次性吞大 PDF 导致大量漏条款/编数字** | 上下文窗口过载，或 PDF 双栏/跨页表格解析乱序 | **按章节拆开投喂**（一次 10~25 页）；优先复制文字/表格文本或转干净 Markdown；**强制抽检所有带数字、十六进制命令码和 Footnote 的条目** |
-| **3. AI 编造不存在的寄存器位域、地址或 NAND 命令码** | 把寄存器表塞进 RAG/Wiki 让模型靠模糊语义“回忆” | 禁止模型凭记忆写寄存器；把表转成 CSV/JSON 放到 `raw/`，强制先用 `python3 scripts/query_reg.py` 精确查出原文行再写代码 |
-| **4. 内网小模型执行 Skill 时漏步骤、格式乱飞** | 参数量偏小的模型难以遵循纯原则型提示词 | 在 `SKILL.md` 末尾加一个 10 行以内的**极简输出小标题骨架**，并把“第 0 步：先读 `INDEX.md` 和 `00-platform-invariants.md`”写死（见 `04-intranet-tuning-playbook.md`） |
-| **5. 内网 Web 助手平台没有本地文件系统，Skill 里的“读文件”失效** | 工具形态不同（形态 B） | ① 只上传 `wiki/` 卡片到专属知识库，不要混传原始大 PDF；② 在卡片开头加 `适用模块 / 颗粒 / 协议` 元数据；③ 把 `SKILL.md` 里“读某文件”改成“检索知识库中对应标签卡片” |
+| **3. AI 编造不存在的寄存器位域、地址或 NAND 命令码** | 把寄存器表塞进 RAG/Wiki 让模型靠模糊语义“回忆” | 禁止模型凭记忆写寄存器；把表导出为 CSV/JSON 放到 `raw/`，强制先用 `python3 shared/scripts/query_reg.py <表> <词> --exact` 精确查出原文行再写代码 |
+| **4. 内网小模型执行 Skill 时漏步骤、格式乱飞** | 参数量偏小的模型难以遵循纯原则型提示词 | 在 `SKILL.md` 末尾加一个 10 行以内的**极简输出小标题骨架**，并把“第 0 步：先读外部 `index`（或 `INDEX.md` + `00-platform-invariants.md`）”写死（见 `04-intranet-tuning-playbook.md`） |
+| **5. 内网 Web 助手平台没有本地文件系统，Skill 里的“读文件”失效** | 工具形态不同（形态 B） | ① 只上传 `wiki/` 卡片到专属知识库，不要混传原始大 PDF；② 在卡片开头加 `Applies-To / Source-Version / Last-Verified` 元数据；③ 本地跑 `query_reg.py` 把命中行贴进对话 |
 | **6. 跑 `/reframe` 时反复列出已排除的假设，显得啰嗦** | 描述其实已经非常精确，本不该用 `/reframe` | **直接跳过 `/reframe` 用 `/sharpen`**；或者在输入里明确写“根因已确认为 X，请直接聚焦术语边界与漏项” |
-| **7. 跑 `/sharpen` 后产出的需求变得巨大无比（过度工程）** | 模型把“做深”误解成了“做大/加新模块” | 人工快速划掉不需要的拓展项，只保留“不变量、边界异常、Host 故障注入、客观验收”四类内容再交给编码 Agent |
-| **8. `git diff` 检查发现 AI 私自改了 `raw/` 下的文档** | 权限未隔离 | 在 `AGENTS.md`/系统规则中写明 `raw/` 只读；通过 Git PR 或 `chmod -R a-w docs/agent-kb/raw/` 做物理只读保护 |
+| **7. 跑 `/sharpen` 后产出的需求变得巨大无比（过度工程）** | 模型把“做深”误解成了“做大/现造大型 Mock 框架” | 人工快速划掉拓展项，只保留“不变量、边界异常、复用现有 FPGA 验证封装层（或最小纯逻辑验证）、客观验收”四类内容 |
+| **8. `git status` 发现 AI 私自改了 `raw/` 或手改了 SQLite 导出的镜像** | 读写边界未隔离 | 复制 `shared/AGENTS.template.md` 为根目录 `AGENTS.md`；用 Git `pre-commit` 钩子或只读挂载保护 `raw/`（**勿在 Git 目录跑 `chmod -R a-w` 以免卡死切分支**）；SQLite 镜像只用 `export_sqlite_to_wiki.py` 单向生成 |
 
 ---
 
@@ -25,35 +25,35 @@
 - **风险**：纯 RAG 错一次只影响那一次回答；LLM Wiki 如果在 `/distill-spec` 时蒸馏错了一条规则（比如把最大 Suspend 次数 3 次写成 5 次，或漏掉了“TLC 模式下禁止”的前置条件），以后**每次对话都会把这条错规则当成铁律引用**。
 - **如何避免**：
   1. 强制每条硬约束带 `[文档名 版本 §章节 p.页码]` 出处；
-  2. 所有进入 `wiki/10-architecture/` 和 `wiki/20-nand-cards/` 的改动**必须经过人类工程师 Review 才能合并**；
-  3. 定期跑 `scripts/kb_lint.py` 检查是否出现无出处的硬断言；
-  4. 遇到芯片上板行为与 Wiki 冲突时，**立刻查 `raw/` 原文并修 Wiki**，不要只在代码里偷偷打补丁。
+  2. 所有写入 SQLite 真相源（或 `wiki/10-architecture/`、`wiki/20-nand-cards/`）的改动**必须经过人类工程师 Review**；
+  3. 定期跑 `python3 shared/scripts/kb_lint.py docs/agent-kb` 检查无出处规则与未填占位符；
+  4. 遇到芯片上板行为与 Wiki 冲突时，**立刻查 `raw/` 原文并更新真相源（SQLite 或主 Wiki）**，切勿直接手改只读导出镜像或只在代码里偷偷打补丁。
 
 ### 漏洞 2：文档漂移（Spec 更新了 / 代码改了，但 Wiki 没跟上）
-- **风险**：NAND 换了新 Rev、硬件发布了新 Errata、或者 FTL-Backend 结构体改了字段，但 `wiki/` 还停留在上个季度，导致 AI 用过时约束“自信误导”。
+- **风险**：NAND 换了新 Rev、硬件发布了新 Errata、或者 FTL-Backend 结构体改了字段，但知识库还停留在上个季度，导致 AI 用过时约束“自信误导”。
 - **如何避免**：
-  1. 在每张 Wiki 卡片顶部强制写明 `Source-Version`、`Applies-To`（如 `Controller-v2 / Micron-B47R`）和 `Last-Verified` 日期；
-  2. 把“改接口/合入 Errata Workaround 时同步更新 `wiki/`”写进团队 PR Checklist；
-  3. 在 `postmortems-invariants.md` 或 `hw-controller-and-errata.md` 里标注**废弃条目为 `[DEPRECATED]` 并说明替代方案**，而不是静默保留冲突内容。
+  1. 在每张卡片顶部强制维护标准键 `Applies-To`、`Source-Version` 和 `Last-Verified`；
+  2. 把“改接口/合入 Errata Workaround 时同步更新知识库”写进团队 PR Checklist（`/fw-review` 也会自动输出 `[KB-SYNC]` 提醒）；
+  3. 对已废除的旧规避显式标为 **`[DEPRECATED]` 并说明替代方案**，而不是静默保留冲突内容。
 
 ### 漏洞 3：上下文污染与“胖 Skill”退化
 - **风险**：随着团队不断往 `SKILL.md` 里加“以后注意不要忘掉 XXX”，Skill 会膨胀成几千字的大杂烩，模型注意力被稀释，反而漏掉最核心的步骤。
 - **如何避免**：
-  1. **硬上限纪律**：单份 `SKILL.md` 严控篇幅，新增一条规则前先看能否合并旧规则；
-  2. **路由与事实解耦**：具体芯片参数、寄存器名、Errata 编号永远只放 `wiki/`，不进 `SKILL.md`。
+  1. **硬上限纪律**：单份 `SKILL.md` 严控篇幅（正文 ≤ 800 中文字符），新增规则前先合并旧规则；
+  2. **路由与事实解耦**：具体芯片参数、寄存器名、Errata 编号永远只放知识库，不进 `SKILL.md`。
 
 ### 漏洞 4：跨颗粒/跨版本“串台”
-- **风险**：仓库里同时放了 A 厂商和 B 厂商的 NAND 卡片，AI 在分析 A 颗粒时错误混用了 B 颗粒的命令序列或 Retry 限制。
+- **风险**：知识库里同时放了 A 厂商和 B 厂商的 NAND 卡片，AI 在分析 A 颗粒时错误混用了 B 颗粒的命令序列或 Retry 限制。
 - **如何避免**：
   1. `INDEX.md` 按 `通用规则` 与 `vendor-<x>-<gen>.md` 清晰分开；
   2. 提问或触发 Skill 时显式指定当前目标颗粒（如 `目标颗粒: vendor-b-v6`）；
-  3. `/distill-spec` 与 `/fw-review` 明确规定：若未指定颗粒且存在多张颗粒卡片，必须先停下来问，严禁混用。
+  3. `/reframe`、`/distill-spec`、`/fsm-audit` 与 `/fw-review` 均已内置规则：若存在多张颗粒卡且未指定目标颗粒，必须先停下来确认，严禁混用。
 
-### 漏洞 5：“纸面闭环”错觉（Host 模拟器通过 ≠ 真颗粒一定稳）
-- **风险**：`/sharpen` 鼓励在 Host 端做 C 原型和故障注入，但真实 NAND 的物理特性（tR/tPROG 波动、温度漂移、干扰/掉电瞬间电平、真实总线时序）在 Host 模拟器里无法完全复现。
+### 漏洞 5：“纯逻辑闭环”错觉（代码/桌面推演通过 ≠ FPGA/真颗粒一定稳）
+- **风险**：纯 C 状态推演或桌面单测只能证明状态流转自洽，但真实控制器 IP 的寄存器时序、W1C 并发以及真实 NAND 的物理特性（tR/tPROG 波动、Read Retry 分布、跨 Die 干扰）必须在真实硬件上暴露。
 - **如何避免**：
-  1. 严格执行 `/sharpen` 的**三类决策边界**：Host 模拟器只用来证明**逻辑完备、状态机无死锁、无内存/Buffer 泄漏、不变量零违例**；
-  2. 任何涉及物理时序裕量、ECC 分布、真实吞吐/尾延迟的结论，一律标为 `【待上板测量】` 并输出最小打点方案（Cycle Counter / GPIO / Tracepoint）。
+  1. 严格执行 `/sharpen` 的**三类决策边界**：桌面/代码级验证只管纯状态转移与资源守恒，**禁止让 AI 现造失真的大型 Mock NAND**；
+  2. 硬件功能、Errata 与多 Die 并发统一对接 **FPGA 片上模块验证封装层**，物理时序裕量与 ECC 分布一律标 `【待上板测量】` 并给出最小打点/测试方案。
 
 ### 漏洞 6：安全与保密误操作
 - **风险**：把内部未公开的 Spec 或源码误贴到公网 AI，或在导出/同步 Skill 时把内部参数带出内网。

@@ -40,11 +40,13 @@ ufs-backend-ai-kit/
 
 ## 三、共用底座 (`shared/`) 含什么
 
+- `shared/AGENTS.template.md`：复制到内网仓库根目录的 20 行硬规则模板（兼容 `.cursorrules`）
 - `shared/docs/01-existing-sqlite-wiki-integration.md`：接入已有 SQLite 版 LLM Wiki 与外部 `index` 的指南
 - `shared/kb-template/`：LLM Wiki 三层目录模板（`INDEX.md` + `raw/` 只读 + `wiki/`）
 - `shared/skills/distill-spec/`：离线蒸馏 NAND Spec / TRM / Errata 约束卡
+- `shared/scripts/export_sqlite_to_wiki.py`：零依赖 Python 3 SQLite → 只读 Markdown 镜像单向导出器（带 `--inspect`）
 - `shared/scripts/kb_lint.py`：零依赖 Python 3 Wiki 体检脚本
-- `shared/scripts/query_reg.py`：零依赖 Python 3 寄存器 CSV/JSON 精确查表脚本
+- `shared/scripts/query_reg.py`：零依赖 Python 3 寄存器 CSV/JSON 精确查表脚本（带 `--exact` 与截断告警）
 
 ---
 

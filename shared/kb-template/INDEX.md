@@ -10,7 +10,7 @@
 | [wiki/10-architecture/hw-controller-and-errata.md](wiki/10-architecture/hw-controller-and-errata.md) | 所有涉及硬件行为的任务：HW Sequencer/DMA 能力边界与已知芯片 Errata |
 | [wiki/20-nand-cards/common-command-rules.md](wiki/20-nand-cards/common-command-rules.md) | `/reframe`、`/fsm-audit`：通用合法/非法 NAND 命令序列与并发规则 |
 | [wiki/20-nand-cards/vendor-card-template.md](wiki/20-nand-cards/vendor-card-template.md) | 复制此模板生成 `vendor-<厂商>-<代际>.md`；提问时显式指定目标颗粒 |
-| [wiki/30-verification/toolchain-and-ut.md](wiki/30-verification/toolchain-and-ut.md) | `/sharpen`：Host 模拟器/UT、静态分析、ROM/RAM/栈深检查命令 |
+| [wiki/30-verification/toolchain-and-ut.md](wiki/30-verification/toolchain-and-ut.md) | `/sharpen`：FPGA 片上验证/可选桌面单测、静态分析、ROM/RAM/栈深检查命令 |
 | [wiki/30-verification/board-probes.md](wiki/30-verification/board-probes.md) | `/sharpen`：上板测量真实时序/功耗/ECC 的打点规范 |
 | [wiki/30-verification/postmortems-invariants.md](wiki/30-verification/postmortems-invariants.md) | `/reframe`、`/sharpen`、`/fw-review`：历史经典 Bug 与必须死守的不变量 |
-| `raw/` | **只读真相源**：原始 PDF/TRM、寄存器 CSV/JSON（寄存器查询走 `query_reg.py`） |
+| `raw/` | **只读真相源**：原始 PDF/TRM、寄存器 CSV/JSON（寄存器查询走 `shared/scripts/query_reg.py`） |

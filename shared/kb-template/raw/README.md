@@ -4,8 +4,8 @@
 
 - 芯片 TRM / 后端软硬件设计说明 PDF
 - 各厂商 NAND Spec PDF
-- 寄存器位域表 CSV / JSON（推荐配合 `scripts/query_reg.py` 精确查询，不要全表塞进 Wiki 或 RAG）
+- 寄存器位域表 CSV / JSON（若原始为 Excel `.xlsx` 或 IP-XACT `.xml`，请先导出为 `.csv`/`.json`，再配合 `shared/scripts/query_reg.py` 精确查询，不要全表塞进 Wiki 或 RAG）
 - 历史 Bug 分析原稿 / 波形截图说明
 
-> 提示：如果研发环境支持文件权限，建议执行 `chmod -R a-w raw/` 做物理防误改保护。
-> 注意：本目录**不要提交任何机密文档到公网 GitHub**，仅在内网仓库使用。
+> 防误改提示：**不要**在 Git 工作区直接跑 `chmod -R a-w raw/`（会导致 `git checkout` / 切分支失败）。推荐在 `AGENTS.md` 中声明只读、在容器/沙箱中以 `:ro` 只读挂载，或加一条 3 行的 Git `pre-commit` 钩子拦截对 `raw/` 的修改。
+> 保密提示：仓库 `.gitignore` 已默认屏蔽 `**/raw/*` 下的所有规格与数据文件，严禁向公网提交任何机密文档。
